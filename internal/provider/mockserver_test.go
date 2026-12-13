@@ -349,7 +349,7 @@ func (m *mockServer) handleSources(w http.ResponseWriter, r *http.Request, seg [
 			}
 			now := m.now()
 			obj := map[string]any{"id": m.id("tds"), "topologyId": topologyID, "dataSourceId": dsID, "purpose": purpose,
-				"syncMode": "manual", "priority": 0, "nodeContribution": "scoop", "linkContribution": "add",
+				"syncMode": "manual", "priority": 0,
 				"createdAt": now, "updatedAt": now}
 			m.applySourceUpdate(obj, body)
 			m.sources[obj["id"].(string)] = obj
@@ -378,7 +378,7 @@ func (m *mockServer) handleSources(w http.ResponseWriter, r *http.Request, seg [
 }
 
 func (m *mockServer) applySourceUpdate(obj, body map[string]any) {
-	for _, k := range []string{"syncMode", "priority", "nodeContribution", "linkContribution"} {
+	for _, k := range []string{"syncMode", "priority"} {
 		if v, ok := body[k]; ok {
 			obj[k] = v
 		}

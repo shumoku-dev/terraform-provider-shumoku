@@ -33,17 +33,15 @@ func NewTopologySourceResource() resource.Resource { return &topologySourceResou
 type topologySourceResource struct{ client *client.Client }
 
 type topologySourceModel struct {
-	ID               types.String         `tfsdk:"id"`
-	TopologyID       types.String         `tfsdk:"topology_id"`
-	DataSourceID     types.String         `tfsdk:"data_source_id"`
-	Purpose          types.String         `tfsdk:"purpose"`
-	SyncMode         types.String         `tfsdk:"sync_mode"`
-	Priority         types.Int64          `tfsdk:"priority"`
-	OptionsJSON      jsontypes.Normalized `tfsdk:"options_json"`
-	NodeContribution types.String         `tfsdk:"node_contribution"`
-	LinkContribution types.String         `tfsdk:"link_contribution"`
-	WebhookSecret    types.String         `tfsdk:"webhook_secret"`
-	CreatedAt        types.Int64          `tfsdk:"created_at"`
+	ID            types.String         `tfsdk:"id"`
+	TopologyID    types.String         `tfsdk:"topology_id"`
+	DataSourceID  types.String         `tfsdk:"data_source_id"`
+	Purpose       types.String         `tfsdk:"purpose"`
+	SyncMode      types.String         `tfsdk:"sync_mode"`
+	Priority      types.Int64          `tfsdk:"priority"`
+	OptionsJSON   jsontypes.Normalized `tfsdk:"options_json"`
+	WebhookSecret types.String         `tfsdk:"webhook_secret"`
+	CreatedAt     types.Int64          `tfsdk:"created_at"`
 }
 
 func (m *topologySourceModel) fromAPI(s *client.TopologySource) {
@@ -58,8 +56,6 @@ func (m *topologySourceModel) fromAPI(s *client.TopologySource) {
 	} else {
 		m.OptionsJSON = jsontypes.NewNormalizedValue(s.OptionsJSON)
 	}
-	m.NodeContribution = types.StringValue(s.NodeContribution)
-	m.LinkContribution = types.StringValue(s.LinkContribution)
 	m.WebhookSecret = types.StringValue(s.WebhookSecret)
 	m.CreatedAt = types.Int64Value(s.CreatedAt)
 }
@@ -118,21 +114,6 @@ func (r *topologySourceResource) Schema(_ context.Context, _ resource.SchemaRequ
 				CustomType: jsontypes.NormalizedType{},
 				Optional:   true,
 			},
-			"node_contribution": schema.StringAttribute{
-				MarkdownDescription: "How the source's nodes contribute: `scoop` (add them) or `anchor` (only enrich " +
-					"nodes other sources have). Defaults to `scoop`.",
-				Optional:   true,
-				Computed:   true,
-				Default:    stringdefault.StaticString("scoop"),
-				Validators: []validator.String{stringvalidator.OneOf("scoop", "anchor")},
-			},
-			"link_contribution": schema.StringAttribute{
-				MarkdownDescription: "How the source's links contribute: `add` or `update`. Defaults to `add`.",
-				Optional:            true,
-				Computed:            true,
-				Default:             stringdefault.StaticString("add"),
-				Validators:          []validator.String{stringvalidator.OneOf("add", "update")},
-			},
 			"webhook_secret": schema.StringAttribute{
 				MarkdownDescription: "Server-generated webhook secret when `sync_mode` is `webhook`, otherwise empty.",
 				Computed:            true,
@@ -183,11 +164,9 @@ func (r *topologySourceResource) Create(ctx context.Context, req resource.Create
 		return
 	}
 	body := client.AddTopologySourceRequest{
-		DataSourceID:     plan.DataSourceID.ValueString(),
-		Purpose:          plan.Purpose.ValueString(),
-		SyncMode:         strPtr(plan.SyncMode.ValueString()),
-		NodeContribution: strPtr(plan.NodeContribution.ValueString()),
-		LinkContribution: strPtr(plan.LinkContribution.ValueString()),
+		DataSourceID: plan.DataSourceID.ValueString(),
+		Purpose:      plan.Purpose.ValueString(),
+		SyncMode:     strPtr(plan.SyncMode.ValueString()),
 	}
 	priority := plan.Priority.ValueInt64()
 	body.Priority = &priority
@@ -251,10 +230,8 @@ func (r *topologySourceResource) Update(ctx context.Context, req resource.Update
 	}
 	priority := plan.Priority.ValueInt64()
 	body := client.UpdateTopologySourceRequest{
-		SyncMode:         strPtr(plan.SyncMode.ValueString()),
-		Priority:         &priority,
-		NodeContribution: strPtr(plan.NodeContribution.ValueString()),
-		LinkContribution: strPtr(plan.LinkContribution.ValueString()),
+		SyncMode: strPtr(plan.SyncMode.ValueString()),
+		Priority: &priority,
 		// An empty string clears stored options.
 		OptionsJSON: strPtr(""),
 	}

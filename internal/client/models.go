@@ -195,41 +195,35 @@ type DeleteCredentialResult struct {
 
 // TopologySource is the TopologyDataSource schema: a data source attached to a topology.
 type TopologySource struct {
-	ID               string      `json:"id"`
-	TopologyID       string      `json:"topologyId"`
-	DataSourceID     string      `json:"dataSourceId"`
-	Purpose          string      `json:"purpose"`
-	SyncMode         string      `json:"syncMode"`
-	WebhookSecret    string      `json:"webhookSecret,omitempty"`
-	LastSyncedAt     *int64      `json:"lastSyncedAt,omitempty"`
-	Priority         int64       `json:"priority"`
-	OptionsJSON      string      `json:"optionsJson,omitempty"`
-	NodeContribution string      `json:"nodeContribution"`
-	LinkContribution string      `json:"linkContribution"`
-	CreatedAt        int64       `json:"createdAt"`
-	UpdatedAt        int64       `json:"updatedAt"`
-	DataSource       *DataSource `json:"dataSource,omitempty"`
+	ID            string      `json:"id"`
+	TopologyID    string      `json:"topologyId"`
+	DataSourceID  string      `json:"dataSourceId"`
+	Purpose       string      `json:"purpose"`
+	SyncMode      string      `json:"syncMode"`
+	WebhookSecret string      `json:"webhookSecret,omitempty"`
+	LastSyncedAt  *int64      `json:"lastSyncedAt,omitempty"`
+	Priority      int64       `json:"priority"`
+	OptionsJSON   string      `json:"optionsJson,omitempty"`
+	CreatedAt     int64       `json:"createdAt"`
+	UpdatedAt     int64       `json:"updatedAt"`
+	DataSource    *DataSource `json:"dataSource,omitempty"`
 }
 
 // AddTopologySourceRequest is the existing-data-source branch of AddTopologySource.
 type AddTopologySourceRequest struct {
-	DataSourceID     string  `json:"dataSourceId"`
-	Purpose          string  `json:"purpose"`
-	SyncMode         *string `json:"syncMode,omitempty"`
-	Priority         *int64  `json:"priority,omitempty"`
-	OptionsJSON      *string `json:"optionsJson,omitempty"`
-	NodeContribution *string `json:"nodeContribution,omitempty"`
-	LinkContribution *string `json:"linkContribution,omitempty"`
+	DataSourceID string  `json:"dataSourceId"`
+	Purpose      string  `json:"purpose"`
+	SyncMode     *string `json:"syncMode,omitempty"`
+	Priority     *int64  `json:"priority,omitempty"`
+	OptionsJSON  *string `json:"optionsJson,omitempty"`
 }
 
 // UpdateTopologySourceRequest is the UpdateTopologySource schema (partial).
 // An empty OptionsJSON clears the options.
 type UpdateTopologySourceRequest struct {
-	SyncMode         *string `json:"syncMode,omitempty"`
-	Priority         *int64  `json:"priority,omitempty"`
-	OptionsJSON      *string `json:"optionsJson,omitempty"`
-	NodeContribution *string `json:"nodeContribution,omitempty"`
-	LinkContribution *string `json:"linkContribution,omitempty"`
+	SyncMode    *string `json:"syncMode,omitempty"`
+	Priority    *int64  `json:"priority,omitempty"`
+	OptionsJSON *string `json:"optionsJson,omitempty"`
 }
 
 // Dashboard is the server's Dashboard schema.

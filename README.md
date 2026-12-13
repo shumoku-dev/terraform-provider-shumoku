@@ -1,5 +1,7 @@
 # Terraform Provider for Shumoku
 
+[日本語の導入ガイド](README.ja.md) · [Preview installation](https://github.com/shumoku-dev/terraform-provider-shumoku/releases/tag/preview-0.1.0-beta.1)
+
 Manage a [Shumoku](https://shumoku.dev) Server — topologies, data sources, device
 credentials, topology source attachments and dashboards — with Terraform, through
 the server's REST API (`/api`).

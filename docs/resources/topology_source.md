@@ -41,8 +41,6 @@ resource "shumoku_topology_source" "campus_metrics" {
 
 ### Optional
 
-- `link_contribution` (String) How the source's links contribute: `add` or `update`. Defaults to `add`.
-- `node_contribution` (String) How the source's nodes contribute: `scoop` (add them) or `anchor` (only enrich nodes other sources have). Defaults to `scoop`.
 - `options_json` (String) Plugin-specific sync options as a JSON string (use `jsonencode`); see the plugin's `optionsSchema` in `shumoku_data_source_types`. Compared semantically.
 - `priority` (Number) Ordering among the topology's sources (lower first). Defaults to `0`.
 - `sync_mode` (String) When the source is synced: `manual`, `on_view` or `webhook`. Defaults to `manual`. `webhook` makes the server generate `webhook_secret`; leaving `webhook` clears it.
