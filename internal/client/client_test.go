@@ -218,7 +218,7 @@ func TestCredentials(t *testing.T) {
 	}
 }
 
-const sourceJSON = `{"id":"tds1","topologyId":"topo1","dataSourceId":"ds1","purpose":"topology","syncMode":"webhook","webhookSecret":"abcd","priority":0,"nodeContribution":"scoop","linkContribution":"add","createdAt":1,"updatedAt":1}`
+const sourceJSON = `{"id":"tds1","topologyId":"topo1","dataSourceId":"ds1","purpose":"topology","syncMode":"webhook","webhookSecret":"abcd","priority":0,"createdAt":1,"updatedAt":1}`
 
 func TestTopologySources(t *testing.T) {
 	c, reqs := fakeServer(t, map[string]route{

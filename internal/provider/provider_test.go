@@ -147,7 +147,6 @@ resource "shumoku_credential" "snmp" {
 					resource.TestCheckResourceAttrSet("shumoku_topology.core", "id"),
 					resource.TestCheckResourceAttr("shumoku_topology.core", "composition_mode", "additive"),
 					resource.TestCheckResourceAttr("shumoku_topology_source.zabbix", "sync_mode", "manual"),
-					resource.TestCheckResourceAttr("shumoku_topology_source.zabbix", "node_contribution", "scoop"),
 					resource.TestCheckResourceAttr("shumoku_topology_source.zabbix", "webhook_secret", ""),
 					resource.TestCheckResourceAttr("shumoku_topology_source.zabbix", "options_json", "{}"),
 					resource.TestCheckResourceAttrWith("shumoku_topology_source.metrics_webhook", "webhook_secret", nonEmpty),
